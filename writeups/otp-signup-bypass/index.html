@@ -25,7 +25,7 @@
         <article class="post">
             <a class="back" href="/">← Home</a>
             <header class="post__head">
-                <p class="post__meta"><time datetime="2026-12-13">Dec 13, 2026</time> · 3 min read</p>
+                <p class="post__meta"><time datetime="2026-12-13">Dec 13, 2026</time> · 2 min read</p>
                 <h1 class="post__title">OTP verification bypass during the signup process</h1>
                 <p class="chips"><span class="chip">authentication</span><span class="chip">client-side-enforcement</span><span class="chip">hackerone</span></p>
                 <dl class="facts">
@@ -100,10 +100,9 @@ Referer: https://www.northgate-arena.example/register
 <td>Closed as a duplicate</td>
 </tr>
 </tbody></table>
-<p>A HackerOne agent closed it as a duplicate about six minutes after I submitted it. The notice said an earlier report covered the same endpoint and the same mechanism for creating accounts without email verification.</p>
 <h2>Takeaway</h2>
 <p>When a request contains a field that controls a security step, such as <code>requiresActivation</code>, <code>verified</code> or <code>isAdmin</code>, change it and see if the server follows. Here a single client-side boolean decided whether verification happened.</p>
-<p>Although this was a duplicate, simple bugs can be impactful. One client-side boolean was enough to skip email verification, and the report carried a High (7.5) rating. The duplicate notice said someone had already reported the same flaw, so a bug this simple is also one that others are likely to find.</p>
+<p>Although this was a duplicate, simple bugs can be impactful. One client-side boolean was enough to skip email verification, and the report carried a High (7.5) rating.</p>
 
             </div>
         </article>

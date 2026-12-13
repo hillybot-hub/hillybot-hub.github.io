@@ -68,10 +68,8 @@ My report also listed further consequences, such as blocking the real owner of a
 | Reported | 29 September 2026 |
 | Result | Closed as a duplicate |
 
-A HackerOne agent closed it as a duplicate about six minutes after I submitted it. The notice said an earlier report covered the same endpoint and the same mechanism for creating accounts without email verification.
-
 ## Takeaway
 
 When a request contains a field that controls a security step, such as `requiresActivation`, `verified` or `isAdmin`, change it and see if the server follows. Here a single client-side boolean decided whether verification happened.
 
-Although this was a duplicate, simple bugs can be impactful. One client-side boolean was enough to skip email verification, and the report carried a High (7.5) rating. The duplicate notice said someone had already reported the same flaw, so a bug this simple is also one that others are likely to find.
+Although this was a duplicate, simple bugs can be impactful. One client-side boolean was enough to skip email verification, and the report carried a High (7.5) rating.

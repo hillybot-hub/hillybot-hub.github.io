@@ -80,8 +80,6 @@ My report went further and described deleting every file in the store, and uploa
 | Reported | 16 January 2025 |
 | Result | Closed as a duplicate on 20 January 2025 |
 
-The program said another researcher had reported it earlier.
-
 ## Takeaway
 
 Check what each role can do through the API, not only through the interface. When a role is missing a button, look for the request behind that button and send it with that role's session. Here the interface said no, but the server said yes.
