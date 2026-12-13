@@ -29,7 +29,7 @@
                 <h1 class="post__title">Email verification bypass, an account could be created with someone else&#39;s email address</h1>
                 <p class="chips"><span class="chip">authentication</span><span class="chip">business-logic</span><span class="chip">hackerone</span></p>
                 <dl class="facts">
-                    <div><dt>Program</dt><dd>Undisclosed program</dd></div>
+                    <div><dt>Program</dt><dd>Sony (PlayStation)</dd></div>
                     <div><dt>Weakness</dt><dd>Business Logic Errors</dd></div>
                     <div><dt>Severity</dt><dd>High (7.5)</dd></div>
                     <div><dt>Status</dt><dd>Closed</dd></div>
@@ -38,14 +38,11 @@
                 
             </header>
             <div class="prose">
-<blockquote>
-<p><strong>About the target.</strong> This report was not publicly disclosed, so I have anonymised it. The platform below is a made-up game network, <code>accounts.gameport.example</code>. The behaviour described is what I reported.</p>
-</blockquote>
 <h2>Summary</h2>
-<p>Signing up for an account on the target requires verifying your email address. I found that the check confirmed one address while the account was finished with another. By swapping the address on the verification page, I created an account using an email address that belongs to someone else, without having any access to it.</p>
+<p>Signing up for a PlayStation Network account requires verifying your email address. I found that the check confirmed one address while the account was finished with another. By swapping the address on the verification page, I created an account using an email address that belongs to someone else, without having any access to it.</p>
 <h2>Steps to reproduce</h2>
 <ol>
-<li>Go to the sign-in page and choose <strong>Create an account</strong>.</li>
+<li>Go to the PlayStation Network sign-in page and choose <strong>Create an account</strong>.</li>
 <li>Fill in the required details, using an email address you control (the attacker&#39;s address).</li>
 <li>Before verifying, change the email address on the verification page to the victim&#39;s address.</li>
 <li>Verify using the email that was sent to your own address.</li>

@@ -3,7 +3,7 @@ title: Email verification bypass, an account could be created with someone else'
 date: 2026-12-13
 summary: By changing the email address on the verification page after verifying my own address, I finished signup with an address I did not own.
 tags: [authentication, business-logic, hackerone]
-program: Undisclosed program
+program: Sony (PlayStation)
 platform: HackerOne
 weakness: Business Logic Errors
 severity: High (7.5)
@@ -11,15 +11,13 @@ status: Closed
 reported: 2025-02-27
 ---
 
-> **About the target.** This report was not publicly disclosed, so I have anonymised it. The platform below is a made-up game network, `accounts.gameport.example`. The behaviour described is what I reported.
-
 ## Summary
 
-Signing up for an account on the target requires verifying your email address. I found that the check confirmed one address while the account was finished with another. By swapping the address on the verification page, I created an account using an email address that belongs to someone else, without having any access to it.
+Signing up for a PlayStation Network account requires verifying your email address. I found that the check confirmed one address while the account was finished with another. By swapping the address on the verification page, I created an account using an email address that belongs to someone else, without having any access to it.
 
 ## Steps to reproduce
 
-1. Go to the sign-in page and choose **Create an account**.
+1. Go to the PlayStation Network sign-in page and choose **Create an account**.
 2. Fill in the required details, using an email address you control (the attacker's address).
 3. Before verifying, change the email address on the verification page to the victim's address.
 4. Verify using the email that was sent to your own address.
