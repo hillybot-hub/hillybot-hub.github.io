@@ -9,6 +9,8 @@ weakness: Business Logic Errors
 severity: High (7.5)
 status: Closed
 reported: 2025-02-27
+report_url: https://hackerone.com/reports/3016709
+report_public: no
 ---
 
 ## Summary
