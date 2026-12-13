@@ -149,7 +149,8 @@ const postBody = (p) => {
                 <dl class="facts">
 ${facts}
                 </dl>
-                ${m.report_url ? `<p class="post__source"><a href="${esc(m.report_url)}" target="_blank" rel="noopener">View the ${m.report_public === 'no' ? '' : 'public '}report on ${esc(m.platform || 'the platform')} ↗</a></p>` : ''}
+                ${m.affected_url ? `<p class="post__source"><a href="${esc(m.affected_url)}" target="_blank" rel="noopener">${esc(m.affected_label || 'Where the bug was')} ↗</a></p>` : ''}
+                ${m.report_url ?`<p class="post__source"><a href="${esc(m.report_url)}" target="_blank" rel="noopener">View the ${m.report_public === 'no' ? '' : 'public '}report on ${esc(m.platform || 'the platform')} ↗</a></p>` : ''}
             </header>
             <div class="prose">
 ${marked.parse(p.body)}
