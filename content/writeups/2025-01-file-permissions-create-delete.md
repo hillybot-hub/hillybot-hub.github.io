@@ -6,8 +6,9 @@ tags: [business-logic, authorization, hackerone]
 program: Undisclosed program
 platform: HackerOne
 weakness: Business Logic Errors
-severity: High (8.1)
-status: Closed as duplicate
+severity: Medium (4.3)
+bounty: xxx
+status: Closed
 reported: 2025-01-16
 ---
 
@@ -76,9 +77,10 @@ My report went further and described deleting every file in the store, and uploa
 | | |
 |---|---|
 | Weakness | Business Logic Errors |
-| Severity on the report | High, 8.1 |
+| Severity | Medium, 4.3 |
 | Reported | 16 January 2025 |
-| Result | Closed as a duplicate on 20 January 2025 |
+| Status | Closed |
+| Reward | xxx |
 
 ## Takeaway
 
