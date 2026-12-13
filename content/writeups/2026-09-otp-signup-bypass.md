@@ -66,7 +66,7 @@ My report also listed further consequences, such as blocking the real owner of a
 | Weakness | Client-Side Enforcement of Server-Side Security |
 | Severity on the report | High, 7.5 |
 | Reported | 29 September 2026 |
-| Result | Closed as a duplicate, no bounty |
+| Result | Closed as a duplicate |
 
 A HackerOne agent closed it as a duplicate about six minutes after I submitted it. The notice said an earlier report covered the same endpoint and the same mechanism for creating accounts without email verification.
 
