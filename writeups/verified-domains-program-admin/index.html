@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Program admins could add verified domains to an organization — Pratik Subedi</title>
-    <meta name="description" content="HackerOne&#39;s docs say only organization admins can add a verified domain. A program admin who was not an organization admin could still add one by opening a direct URL.">
+    <meta name="description" content="HackerOne&#39;s docs say only organization admins can add a domain. A program admin who was not an organization admin could still add one by opening a direct URL.">
     <link rel="canonical" href="https://pratik-subedi.com.np/writeups/verified-domains-program-admin/">
     <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0d11'/><text x='16' y='22' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%236ee7b7'>P</text></svg>">
@@ -36,34 +36,41 @@
         <article class="wrap post">
             <a class="back" href="/writeups/">← All write-ups</a>
             <header class="post__head">
-                <p class="post-item__meta"><time datetime="2026-12-13">Dec 13, 2026</time><span>1 min read</span></p>
+                <p class="post-item__meta"><time datetime="2026-12-13">Dec 13, 2026</time><span>2 min read</span></p>
                 <h1 class="post__title">Program admins could add verified domains to an organization</h1>
                 <p class="post-item__tags"><a class="chip" href="/writeups/?tag=access-control">access-control</a><a class="chip" href="/writeups/?tag=privilege-escalation">privilege-escalation</a><a class="chip" href="/writeups/?tag=hackerone">hackerone</a></p>
                 <dl class="facts">
                     <div><dt>Program</dt><dd>HackerOne</dd></div>
                     <div><dt>Weakness</dt><dd>Improper Access Control - Generic</dd></div>
-                    <div><dt>Severity</dt><dd>Low (3.4, as rated by HackerOne)</dd></div>
+                    <div><dt>Severity</dt><dd>Low (3.4)</dd></div>
+                    <div class="facts__bounty"><dt>Bounty</dt><dd>$882</dd></div>
                     <div><dt>Status</dt><dd>Resolved</dd></div>
                     <div><dt>Reported</dt><dd>Jan 17, 2024</dd></div>
+                    <div><dt>Resolved</dt><dd>Feb 28, 2024</dd></div>
                     <div><dt>Disclosed</dt><dd>Mar 7, 2024</dd></div>
                 </dl>
                 <p class="post__source"><a href="https://hackerone.com/reports/2323303" target="_blank" rel="noopener">View the public report on HackerOne ↗</a></p>
             </header>
             <div class="prose">
 <h2>Summary</h2>
-<p>HackerOne&#39;s <a href="https://docs.hackerone.com/en/articles/8490190-domain-verification">domain verification documentation</a> says that only an organization admin can add a verified domain. I found a way around that: an account that was a program admin but not an organization admin could still add one.</p>
+<p>HackerOne&#39;s <a href="https://docs.hackerone.com/en/articles/8490190-domain-verification">domain verification documentation</a> says that only an organization admin can add a verified domain. I found a way around that: an account that was a program admin but not an organization admin could still add a domain ownership to the organization.</p>
+<p>One correction to the report&#39;s wording, from HackerOne&#39;s own analysis: the domain was added in an <strong>unverified</strong> state. It still had to be verified before use, for example with a DNS text record. The title says &quot;verified&quot; because that is what I filed it as.</p>
 <h2>Steps to reproduce</h2>
 <ol>
 <li>Create a sandbox.</li>
 <li>Give your account the program admin permission, then remove the organization admin permission. The order matters: add program admin first.</li>
 <li>Open <code>https://hackerone.com/&lt;program you are admin of&gt;/domain_ownerships/new</code>.</li>
-<li>From that page, add a verified domain to the organization.</li>
+<li>From that page, add a domain to the organization.</li>
 </ol>
-<h2>What this shows</h2>
-<p>With the organization admin role removed, the direct URL still worked and the domain was added. So the restriction described in the documentation was not applied on that page.</p>
+<h2>Why it worked</h2>
+<p>HackerOne&#39;s explanation, from the report thread: program admins used to be allowed to add domain ownerships and set up SAML, before that was moved to organization admins. The page I used was left over from that time, and HackerOne said they would clean it up.</p>
+<p>The backend had been updated, but for domain ownerships only, the old permission was never removed. The SAML permission had been removed.</p>
 <h2>Impact</h2>
-<p>A program admin could use a feature that was meant to be limited to organization admins, a small privilege escalation. The report does not go further than adding the domain, so I don&#39;t claim anything beyond that.</p>
-<h2>Outcome</h2>
+<p>A program admin could use a feature that was meant to be limited to organization admins, a small privilege escalation. The domain was added unverified, so it was not usable until verified.</p>
+<h2>What I claimed that didn&#39;t hold up</h2>
+<p>My original report also said program admins could set up SAML settings, and the report was titled &quot;verified domains and SAML settings&quot;. I argued that chaining the two should raise the severity.</p>
+<p>HackerOne disagreed, for two reasons. A SAML provider needs a verified domain, and the domain I could add was unverified. And the SAML permission had already been removed from program admins, so I could open the old page but could not set up a SAML provider with program admin rights alone. HackerOne dropped SAML from the title.</p>
+<h2>Severity and bounty</h2>
 <table>
 <thead>
 <tr>
@@ -72,29 +79,30 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Weakness</td>
-<td>Improper Access Control - Generic</td>
-</tr>
-<tr>
 <td>Rating</td>
-<td>Low, 3.4, set by HackerOne</td>
+<td>Low, 3.4 (<code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:N</code>)</td>
 </tr>
 <tr>
-<td>State</td>
+<td>Bounty</td>
+<td><strong>$882</strong> (28 February 2024)</td>
+</tr>
+<tr>
+<td>Retest</td>
+<td>$50, awarded separately</td>
+</tr>
+<tr>
 <td>Resolved</td>
-</tr>
-<tr>
-<td>Reported</td>
-<td>17 January 2024</td>
+<td>28 February 2024</td>
 </tr>
 <tr>
 <td>Disclosed</td>
 <td>7 March 2024</td>
 </tr>
 </tbody></table>
+<p>I asked HackerOne to reconsider the scope, integrity and availability metrics. They kept the score and explained that adding an unverified domain has very little impact on integrity or availability.</p>
 <p>The full report is public: <a href="https://hackerone.com/reports/2323303">hackerone.com/reports/2323303</a>.</p>
 <h2>Takeaway</h2>
-<p>When the documentation says a feature is limited to one role, try the feature&#39;s URL directly with a lower role. A hidden or missing button doesn&#39;t prove the server enforces the limit.</p>
+<p>When the documentation says a feature is limited to one role, try the feature&#39;s URL directly with a lower role. A missing button doesn&#39;t prove the server enforces the limit. Also be careful with chains: follow each step to the end before claiming the combined impact, because one link in the chain may be blocked.</p>
 
             </div>
         </article>

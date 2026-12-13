@@ -110,7 +110,7 @@ const listBody = `
             <div class="layout">
                 <ol class="posts" id="posts">
 ${posts.map((p) => `                    <li class="post-item" data-tags="${esc(p.meta.tags.join(' '))}">
-                        <p class="post-item__meta"><time datetime="${esc(p.meta.date)}">${fmtDate(p.meta.date)}</time><span>${p.minutes} min</span></p>
+                        <p class="post-item__meta"><time datetime="${esc(p.meta.date)}">${fmtDate(p.meta.date)}</time><span>${p.minutes} min</span>${p.meta.bounty ? `<span class="bounty">${esc(p.meta.bounty)} bounty</span>` : ''}</p>
                         <div>
                             <h2 class="post-item__title"><a href="/writeups/${p.slug}/">${esc(p.meta.title)}</a></h2>
                             <p class="post-item__tags">${chips(p.meta.tags)}</p>
@@ -150,15 +150,15 @@ ${tagList.map((t) => `                        <li><button type="button" class="t
 
 // ---------- post pages ----------
 const factRows = [
-  ['Program', 'program'], ['Weakness', 'weakness'], ['Severity', 'severity'],
-  ['Status', 'status'], ['Reported', 'reported'], ['Disclosed', 'disclosed'],
+  ['Program', 'program'], ['Weakness', 'weakness'], ['Severity', 'severity'], ['Bounty', 'bounty'],
+  ['Status', 'status'], ['Reported', 'reported'], ['Resolved', 'resolved'], ['Disclosed', 'disclosed'],
 ];
 
 const postBody = (p) => {
   const m = p.meta;
   const facts = factRows.filter(([, k]) => m[k]).map(([label, k]) => {
     const v = /^\d{4}-\d{2}-\d{2}$/.test(m[k]) ? fmtDate(m[k]) : m[k];
-    return `                    <div><dt>${label}</dt><dd>${esc(v)}</dd></div>`;
+    return `                    <div${k === 'bounty' ? ' class="facts__bounty"' : ''}><dt>${label}</dt><dd>${esc(v)}</dd></div>`;
   }).join('\n');
   return `
         <article class="wrap post">
@@ -204,7 +204,7 @@ const start = '<!-- writeups:start -->';
 const end = '<!-- writeups:end -->';
 if (home.includes(start) && home.includes(end)) {
   const cards = posts.slice(0, 3).map((p) => `                <a class="project reveal" href="/writeups/${p.slug}/">
-                    <span class="project__tag">${esc(p.meta.tags[0])}</span>
+                    <span class="project__tag">${esc(p.meta.tags[0])}${p.meta.bounty ? ` <b class="bounty">${esc(p.meta.bounty)} bounty</b>` : ''}</span>
                     <h3 class="project__title">${esc(p.meta.title)}</h3>
                     <p class="project__text">${esc(p.meta.summary)}</p>
                     <span class="project__link">Read write-up →</span>
