@@ -28,7 +28,7 @@
             <p class="hero__note">By Pratik Subedi, web developer and bug bounty hunter. Only findings I'm allowed to publish.</p>
             <div class="stats">
                 <div class="stat"><strong>$13,382</strong><span>in bounties</span></div>
-                <div class="stat"><strong>4</strong><span>write-ups</span></div>
+                <div class="stat"><strong>5</strong><span>write-ups</span></div>
                 <div class="stat"><strong>1</strong><span>platform</span></div>
             </div>
         </header>
@@ -37,6 +37,11 @@
                     <h2 class="card__title">OTP verification bypass during the signup process <span class="badge">High</span></h2>
                     <p class="card__meta">Undisclosed program · Closed as duplicate</p>
                     <p class="card__text">The signup request carried a flag that told the server whether to require email verification. Setting it to false created a working account with no OTP and no proof of owning the email address.</p>
+                </a>
+                <a class="card" href="/writeups/account-email-verification-bypass/">
+                    <h2 class="card__title">Email verification bypass, an account could be created with someone else&#39;s email address <span class="badge">High</span></h2>
+                    <p class="card__meta">Undisclosed program · Closed</p>
+                    <p class="card__text">By changing the email address on the verification page after verifying my own address, I finished signup with an address I did not own.</p>
                 </a>
                 <a class="card" href="/writeups/file-permissions-create-delete/">
                     <h2 class="card__title">Users with only the edit files permission could delete and upload files <span class="badge">Medium</span></h2>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email verification bypass, an account could be created with someone else&#39;s email address — Pratik Subedi</title>
+    <meta name="description" content="By changing the email address on the verification page after verifying my own address, I finished signup with an address I did not own.">
+    <meta name="theme-color" content="#212529">
+    <link rel="canonical" href="https://pratik-subedi.com.np/writeups/account-email-verification-bypass/">
+    <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23212529'/><text x='16' y='22' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%236ee7b7'>P</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <nav class="topbar" aria-label="Main">
+        <a href="/" class="topbar__home">Home</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme"><svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </nav>
+    <main id="main">
+
+        <article class="post">
+            <a class="back" href="/">← Home</a>
+            <header class="post__head">
+                <p class="post__meta"><time datetime="2026-12-13">Dec 13, 2026</time> · 2 min read</p>
+                <h1 class="post__title">Email verification bypass, an account could be created with someone else&#39;s email address</h1>
+                <p class="chips"><span class="chip">authentication</span><span class="chip">business-logic</span><span class="chip">hackerone</span></p>
+                <dl class="facts">
+                    <div><dt>Program</dt><dd>Undisclosed program</dd></div>
+                    <div><dt>Weakness</dt><dd>Business Logic Errors</dd></div>
+                    <div><dt>Severity</dt><dd>High (7.5)</dd></div>
+                    <div><dt>Status</dt><dd>Closed</dd></div>
+                    <div><dt>Reported</dt><dd>Feb 27, 2025</dd></div>
+                </dl>
+                
+            </header>
+            <div class="prose">
+<blockquote>
+<p><strong>About the target.</strong> This report was not publicly disclosed, so I have anonymised it. The platform below is a made-up game network, <code>accounts.gameport.example</code>. The behaviour described is what I reported.</p>
+</blockquote>
+<h2>Summary</h2>
+<p>Signing up for an account on the target requires verifying your email address. I found that the check confirmed one address while the account was finished with another. By swapping the address on the verification page, I created an account using an email address that belongs to someone else, without having any access to it.</p>
+<h2>Steps to reproduce</h2>
+<ol>
+<li>Go to the sign-in page and choose <strong>Create an account</strong>.</li>
+<li>Fill in the required details, using an email address you control (the attacker&#39;s address).</li>
+<li>Before verifying, change the email address on the verification page to the victim&#39;s address.</li>
+<li>Verify using the email that was sent to your own address.</li>
+<li>On the verification page where you changed the address, click <strong>Already verified</strong>.</li>
+<li>The account is created with the victim&#39;s email address.</li>
+</ol>
+<p>The proof for this report was attached to the original report as a file, and it is not reproduced here.</p>
+<h2>What this shows</h2>
+<p>The verification step confirmed my own address, but the account ended up registered to the address I had swapped in. Nothing in the flow checked that the verified address and the final address were the same one.</p>
+<h2>Impact</h2>
+<p>Anyone could create an account using an email address they do not own, without receiving anything at that address. The report states the impact as a lack of email verification.</p>
+<p>In a comment on the report I explained why I rated availability impact as low: an address already used for an account is no longer available to its real owner for signing up. That is my reasoning about the consequence, and the proof in the report stops at the account being created.</p>
+<h2>Outcome</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Weakness</td>
+<td>Business Logic Errors</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>High, 7.5</td>
+</tr>
+<tr>
+<td>Reported</td>
+<td>27 February 2025</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>Closed</td>
+</tr>
+</tbody></table>
+<h2>Takeaway</h2>
+<p>When a flow verifies an email address, change the address partway through and see which one the server ends up trusting. The check is only meaningful if the address that was verified is the same one the account is created with.</p>
+
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <p>© <span id="year">2026</span> Pratik Subedi</p>
+    </footer>
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>
