@@ -9,8 +9,6 @@ weakness: Business Logic Errors
 severity: High (7.5)
 status: Closed
 reported: 2025-02-27
-affected_url: https://www.playstation.com/en-us/playstation-network/
-affected_label: Where the bug was, the PlayStation Network sign-in
 ---
 
 ## Summary
@@ -19,7 +17,7 @@ Signing up for a PlayStation Network account requires verifying your email addre
 
 ## Steps to reproduce
 
-1. Go to the [PlayStation Network sign-in page](https://www.playstation.com/en-us/playstation-network/) and choose **Create an account**.
+1. Go to the PlayStation Network sign-in page, `https://www.playstation.com/en-us/playstation-network/`, and choose **Create an account**.
 2. Fill in the required details, using an email address you control (the attacker's address).
 3. Before verifying, change the email address on the verification page to the victim's address.
 4. Verify using the email that was sent to your own address.
