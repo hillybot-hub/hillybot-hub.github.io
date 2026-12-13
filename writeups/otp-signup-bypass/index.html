@@ -103,7 +103,7 @@ Referer: https://www.northgate-arena.example/register
 <p>A HackerOne agent closed it as a duplicate about six minutes after I submitted it. The notice said an earlier report covered the same endpoint and the same mechanism for creating accounts without email verification.</p>
 <h2>Takeaway</h2>
 <p>When a request contains a field that controls a security step, such as <code>requiresActivation</code>, <code>verified</code> or <code>isAdmin</code>, change it and see if the server follows. Here a single client-side boolean decided whether verification happened.</p>
-<p>Simple bugs like this are also the likeliest to be reported by others, and a duplicate pays nothing. The duplicate notice said the same flaw had already been reported, so I was not the first to find it.</p>
+<p>Although this was a duplicate, simple bugs can be impactful. One client-side boolean was enough to skip email verification, and the report carried a High (7.5) rating. The duplicate notice said someone had already reported the same flaw, so a bug this simple is also one that others are likely to find.</p>
 
             </div>
         </article>
