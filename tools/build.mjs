@@ -68,10 +68,9 @@ const layout = ({ title, desc, path, body, active = '' }) => `<!DOCTYPE html>
             <a href="/" class="nav__logo"><span>~/</span>pratik</a>
             <div class="nav__right">
                 <ul class="nav__list" id="nav-menu">
+                    <li><a href="/writeups/" class="nav__link${active === 'writeups' ? ' is-active' : ''}"${active === 'writeups' ? ' aria-current="page"' : ''}>Write-ups</a></li>
                     <li><a href="/#about" class="nav__link">About</a></li>
                     <li><a href="/#skills" class="nav__link">Skills</a></li>
-                    <li><a href="/#work" class="nav__link">Work</a></li>
-                    <li><a href="/writeups/" class="nav__link${active === 'writeups' ? ' is-active' : ''}"${active === 'writeups' ? ' aria-current="page"' : ''}>Write-ups</a></li>
                     <li><a href="/#contact" class="nav__link nav__link--cta">Contact</a></li>
                 </ul>
                 <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">${themeIcon}</button>

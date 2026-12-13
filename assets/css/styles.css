@@ -100,11 +100,11 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ===== HERO ===== */
 .hero {
-  min-height: 100svh;
+  min-height: 75svh;
   padding-top: calc(var(--header-h) + 3rem);
   padding-bottom: 4rem;
-  display: grid; gap: 3rem; align-items: center;
-  grid-template-columns: 1.2fr .8fr;
+  display: grid; align-items: center;
+  grid-template-columns: minmax(0, 820px);
   position: relative;
 }
 .hero::before {
@@ -119,11 +119,6 @@ img { display: block; max-width: 100%; height: auto; }
 .hero__lead { margin-top: 1.5rem; max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
 .hero__actions { margin-top: 2.25rem; display: flex; gap: .75rem; flex-wrap: wrap; }
 
-.hero__card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
-.hero__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
-.hero__caption { padding: .85rem 1.1rem; border-top: 1px solid var(--border); font: 400 .8rem var(--font-mono); color: var(--muted); }
-.hero__caption span { color: var(--accent); margin-right: .5rem; }
-.hero__caption span::before { content: "$ "; color: var(--muted); }
 
 /* ===== BUTTONS ===== */
 .btn {
@@ -144,8 +139,7 @@ img { display: block; max-width: 100%; height: auto; }
 .section__title { font: 600 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--font-head); letter-spacing: -.02em; }
 
 /* About */
-.about { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; align-items: start; }
-.about__img { width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
+.about { max-width: 720px; }
 .about__text { display: grid; gap: 1.1rem; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
 .about__text p:first-child { color: var(--text); }
 
@@ -270,10 +264,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ===== RESPONSIVE ===== */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: calc(var(--header-h) + 2rem); }
-  .hero__card { max-width: 360px; }
-  .about { grid-template-columns: 1fr; }
-  .about__img { width: 160px; }
-}
+  }
 @media (max-width: 720px) {
   .nav__toggle { display: block; }
   .nav__list {
